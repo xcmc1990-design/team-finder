@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Проекты | TeamFinder{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Открытые проекты</h1>
+  {% if user.is_authenticated %}<a class="button" href="{% url 'projects:create_project' %}">Создать проект</a>{% endif %}
+</div>
+<div class="grid">
+  {% for project in projects %}
+    {% include 'includes/project_card.html' %}
+  {% empty %}
+    <p class="muted">Открытых проектов пока нет.</p>
+  {% endfor %}
+</div>
+{% include 'includes/pagination.html' with page=projects %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.name }} | TeamFinder{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <h1>{{ project.name }}</h1>
+    {% include 'includes/favorite_button.html' %}
+  </div>
+  <p><span class="badge badge-{{ project.status }}">{{ project.get_status_display }}</span></p>
+  <p>{{ project.description|default:'Описание не добавлено'|linebreaksbr }}</p>
+  {% if project.github_url %}<p><a href="{{ project.github_url }}" rel="noopener nofollow">Репозиторий на GitHub</a></p>{% endif %}
+  <p class="muted">
+    Автор: <a href="{% url 'users:user_detail' project.owner.id %}">{{ project.owner.full_name }}</a>
+    · {{ project.created_at|date:'d.m.Y' }}
+  </p>
+  <div class="actions">
+    {% if is_owner %}
+      <a class="button" href="{% url 'projects:edit_project' project.id %}">Редактировать</a>
+      {% if project.status == 'open' %}
+        <button class="button secondary" type="button" data-action-url="{% url 'projects:complete_project' project.id %}">Завершить проект</button>
+      {% endif %}
+    {% elif is_participant %}
+      <button class="button secondary" type="button" data-action-url="{% url 'projects:toggle_participate' project.id %}">Покинуть проект</button>
+    {% elif can_join %}
+      <button class="button" type="button" data-action-url="{% url 'projects:toggle_participate' project.id %}">Участвовать</button>
+    {% endif %}
+  </div>
+</section>
+
+<h2>Участники ({{ project.participants.count }})</h2>
+<div class="grid">
+  {% for participant in project.participants.all %}
+    {% include 'includes/user_card.html' with user_obj=participant %}
+  {% empty %}
+    <p class="muted">Участников пока нет.</p>
+  {% endfor %}
+</div>
+{% endblock %}

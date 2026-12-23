@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Участники | TeamFinder{% endblock %}
+
+{% block content %}
+<h1>Участники</h1>
+{% if user.is_authenticated %}
+<nav class="filters">
+  <a href="?"{% if not active_filter %} class="active"{% endif %}>Все</a>
+  <a href="?filter=favorite_authors"{% if active_filter == 'favorite_authors' %} class="active"{% endif %}>Авторы избранных проектов</a>
+  <a href="?filter=participated_authors"{% if active_filter == 'participated_authors' %} class="active"{% endif %}>Авторы проектов, где я участвую</a>
+  <a href="?filter=liked_my_projects"{% if active_filter == 'liked_my_projects' %} class="active"{% endif %}>Добавили мои проекты в избранное</a>
+  <a href="?filter=my_project_participants"{% if active_filter == 'my_project_participants' %} class="active"{% endif %}>Участники моих проектов</a>
+</nav>
+{% endif %}
+<div class="grid">
+  {% for user_obj in participants %}
+    {% include 'includes/user_card.html' %}
+  {% empty %}
+    <p class="muted">Никого не найдено.</p>
+  {% endfor %}
+</div>
+{% if active_filter %}
+  {% include 'includes/pagination.html' with page=participants query='&filter='|add:active_filter %}
+{% else %}
+  {% include 'includes/pagination.html' with page=participants %}
+{% endif %}
+{% endblock %}

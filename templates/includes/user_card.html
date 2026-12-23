@@ -1,0 +1,7 @@
+<article class="card user-card">
+  {% if user_obj.avatar %}<img class="avatar" src="{{ user_obj.avatar.url }}" alt="">{% endif %}
+  <div>
+    <h3><a href="{% url 'users:user_detail' user_obj.id %}">{{ user_obj.full_name }}</a></h3>
+    <p class="muted">{{ user_obj.about|default:'Нет описания'|truncatewords:15 }}</p>
+  </div>
+</article>

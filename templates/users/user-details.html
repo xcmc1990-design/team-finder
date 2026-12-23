@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user_obj.full_name }} | TeamFinder{% endblock %}
+
+{% block content %}
+<section class="card user-card">
+  {% if user_obj.avatar %}<img class="avatar avatar-large" src="{{ user_obj.avatar.url }}" alt="">{% endif %}
+  <div>
+    <h1>{{ user_obj.full_name }}</h1>
+    <p>{{ user_obj.about|default:'Нет описания'|linebreaksbr }}</p>
+    {% if user_obj.github_url %}<p><a href="{{ user_obj.github_url }}" rel="noopener nofollow">GitHub</a></p>{% endif %}
+    {% if user.is_authenticated %}
+      <p class="muted">{{ user_obj.email }} · {{ user_obj.phone }}</p>
+    {% else %}
+      <p class="muted">Контакты видны после входа.</p>
+    {% endif %}
+    {% if user == user_obj %}<a class="button" href="{% url 'users:edit_profile' %}">Редактировать профиль</a>{% endif %}
+  </div>
+</section>
+
+<h2>Проекты автора</h2>
+<div class="grid">
+  {% for project in projects %}
+    <article class="card">
+      <h3><a href="{% url 'projects:project_detail' project.id %}">{{ project.name }}</a></h3>
+      <p>{{ project.description|default:'Описание не добавлено'|truncatewords:30 }}</p>
+    </article>
+  {% empty %}
+    <p class="muted">Проектов пока нет.</p>
+  {% endfor %}
+</div>
+{% endblock %}

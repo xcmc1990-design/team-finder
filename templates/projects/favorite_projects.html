@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Избранное | TeamFinder{% endblock %}
+
+{% block content %}
+<h1>Избранные проекты</h1>
+<div class="grid">
+  {% for project in projects %}
+    {% include 'includes/project_card.html' %}
+  {% empty %}
+    <p class="muted">Вы ещё не добавили проекты в избранное.</p>
+  {% endfor %}
+</div>
+{% include 'includes/pagination.html' with page=projects %}
+{% endblock %}

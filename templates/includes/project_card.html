@@ -1,0 +1,11 @@
+<article class="card">
+  <div class="card-head">
+    <h2><a href="{% url 'projects:project_detail' project.id %}">{{ project.name }}</a></h2>
+    {% include 'includes/favorite_button.html' %}
+  </div>
+  <p>{{ project.description|default:'Описание не добавлено'|truncatewords:30 }}</p>
+  <p class="muted">
+    <a href="{% url 'users:user_detail' project.owner.id %}">{{ project.owner.full_name }}</a>
+    · {{ project.created_at|date:'d.m.Y' }}
+  </p>
+</article>

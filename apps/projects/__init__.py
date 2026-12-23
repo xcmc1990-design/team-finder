@@ -1,0 +1,1 @@
+"""Projects, participation and favorites."""

@@ -1,0 +1,4 @@
+{% if user.is_authenticated %}
+<button class="favorite" type="button" data-favorite-url="{% url 'projects:toggle_favorite' project.id %}"
+        aria-label="Избранное" aria-pressed="{% if project.id in favorite_ids %}true{% else %}false{% endif %}">♥</button>
+{% endif %}
